@@ -1,0 +1,425 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { phone, email, messengers, address, socials, FUTURE } from "../data/site";
+
+const title = "Лапароскопічні операції під Ужгородом — Клініка Біляка";
+const description = "Приватна хірургічна клініка з 1992 року в Минаї біля Ужгорода: урологія, гінекологія, хірургія, онкологія. Лапароскопія, ендоурологія, усе включено.";
+const h1 = "Лапароскопічні операції під Ужгородом — у клініці хірурга, який 1993 року першим в Україні оперував лапароскопічно";
+
+const directions = [
+  { name: "Урологія", text: "Проводимо якісну діагностику та сучасне консервативне і хірургічне лікування урологічних захворювань.", marks: ["Лапароскопія", "Ендоурологія", "Літотрипсія"] },
+  { name: "Гінекологія", text: "Виконуємо малотравматичні оперативні втручання при захворюваннях матки та яєчників.", marks: ["Лапароскопія"] },
+  { name: "Хірургія", text: "Здійснюємо малоінвазивні лапароскопічні операції за допомогою новітньої апаратури.", marks: ["Лапароскопія"] },
+  { name: "Онкологія", text: "Застосовуємо новітні технології та органозберігаючі операції в онкоурології.", marks: ["Лапароскопія"] },
+];
+const methods = [
+  { name: "Лапароскопія", text: ["Операції без традиційних розрізів. Метод малотравматичний, веде до швидкого одужання, скорочує кількість днів у стаціонарі та період реабілітації.", "Лапароскопічно клініка оперує в урології, хірургії, гінекології та онкології."] },
+  { name: "Ендоурологія і літотрипсія", text: ["Висока точність під час операції і жодних післяопераційних рубців.", "Літотрипсія — щадний метод видалення каменів при сечокам'яній хворобі: конкременти руйнують і виводять природними шляхами або через проколи."] },
+  { name: "Класична хірургія", text: ["Коли вона потрібна, її теж виконують: у клініці проводять операції як традиційними, так і лапароскопічними та іншими ендохірургічними методиками."] },
+];
+const founder = [
+  ["1967", "закінчив медичний факультет Ужгородського державного університету"],
+  ["1980", "захистив кандидатську дисертацію"],
+  ["1992", "заснував клініку"],
+  ["1993", "першим в Україні виконав лапароскопічну операцію — холецистектомію"],
+  ["1999", "отримав звання «Заслужений лікар України»"],
+];
+const son = [
+  ["2003", "закінчив Ужгородський національний університет"],
+  ["2005–2011", "клінічна ординатура й аспірантура в Інституті урології НАМН України, Київ"],
+  ["2011", "кандидатська дисертація про лапароскопічний метод при варикоцеле"],
+  ["2013", "спеціалізація з онкохірургії"],
+  ["2014", "спеціалізація з гінекології"],
+  ["Майнц", "стажування в Центрі раку університетського медичного центру, онкоурологія"],
+];
+const others = [
+  ["Чебан Олександр Леонідович", "урологія, хірургія", "лікар вищої категорії, стаж 23 роки"],
+  ["Топчак Людмила Тадеївна", "терапія, загальна практика — сімейна медицина", "лікар вищої категорії, стаж 45 років"],
+  ["Пушкаренко Ольга Анатоліївна", "ультразвукова діагностика", "кандидат медичних наук, лікар вищої категорії, стаж 22 роки"],
+];
+const included = [
+  "хірургічне та медикаментозне забезпечення",
+  "харчування та проживання",
+  "цілодобове спостереження медперсоналу",
+  "перев'язки і всі медсестринські маніпуляції",
+];
+const consults = ["хірурга", "уролога", "гінеколога", "проктолога", "терапевта", "флеболога"];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Клініка Біляка",
+  telephone: "+380991001003",
+  email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Коротка, 1а", addressLocality: "Минай", addressRegion: "Закарпатська область", postalCode: "89427", addressCountry: "UA" },
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" }],
+  sameAs: [socials[0].href, socials[2].href],
+};
+const arrow = "M4 12h14M13 6l6 6-6 6";
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <Section id="hero" class="hero field-gold on-gold" labelledby="h1" rec="DR-01,DR-14,R-W01,DR-08,R-W08">
+    <div class="container hero__grid">
+      <h1 id="h1">{h1}</h1>
+      <div class="hero__action">
+        <a class="btn btn--light btn--call" href={phone.tel}>
+          <span class="btn--call__label">Подзвонити</span>
+          <span class="btn--call__num">{phone.display}</span>
+        </a>
+        <a class="link" href={messengers.viber}>Написати у Viber</a>
+        <p class="hero__hours">Телефон адміністратора — щодня 8:00–21:00<br />Клініка — пн–пт 8:00–17:00</p>
+      </div>
+      <p class="hero__lead">Приватна хірургічна клініка з 1992 року в с. Минай, за 15 хвилин від Ужгорода.</p>
+      <div class="bridge">
+        <div class="bridge__a">
+          <p class="bridge__year">1993</p>
+          <p class="bridge__cap">Степан Томович Біляк першим в Україні виконав лапароскопічну операцію</p>
+        </div>
+        <span class="bridge__line" aria-hidden="true"></span>
+        <div class="bridge__b">
+          <p class="bridge__year">Сьогодні</p>
+          <p class="bridge__cap">Оперує головний лікар Степан Степанович Біляк, к.м.н.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="directions" class="directions" labelledby="directions-h" rec="DR-03,DR-09,R-W03">
+    <div class="container directions__grid">
+      <div class="directions__intro">
+        <h2 id="directions-h">З чим до нас звертаються</h2>
+        <p class="lead">Медичний центр займається лікуванням хвороб загальнохірургічного, урологічного, гінекологічного та онкологічного профілю. Клініка працює з дорослими пацієнтами.</p>
+        <a class="link" href="#consult">Консультація фахівців</a>
+      </div>
+      <div class="directions__list">
+        <ul class="index">
+          {directions.map((d) => (
+            <li class="index__row">
+              <h3 class="index__name">{d.name}</h3>
+              <div class="index__body">
+                <p>{d.text}</p>
+                <p class="index__marks"><span class="visually-hidden">Методи: </span>{d.marks.join(" · ")}</p>
+                <FutureLink note={FUTURE} class="more">Детальніше<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></FutureLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="also"><span class="also__label">Також у клініці</span> проктологія · флебологія (судинна хірургія) · терапія · озонотерапія · УЗД</p>
+        <p class="also__links"><FutureLink note={FUTURE}>Усі операції</FutureLink></p>
+        <a class="btn btn--call" href={phone.tel}><span class="btn--call__label">Подзвонити</span><span class="btn--call__num">{phone.display}</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="methods" class="methods field-light" labelledby="methods-h" rec="DR-03">
+    <div class="container">
+      <h2 id="methods-h">Як ми оперуємо: лапароскопія, ендоурологія, класична хірургія</h2>
+      <ul class="spreads">
+        {methods.map((m, i) => (
+          <li class="spread" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <h3>{m.name}</h3>
+            <div>{m.text.map((t) => <p>{t}</p>)}</div>
+          </li>
+        ))}
+      </ul>
+      <p class="equip">Лапароскопічна та ендоурологічна апаратура FULL HD провідних європейських та американських фірм.</p>
+    </div>
+  </Section>
+
+  <Section id="surgeons" class="surgeons field-dark on-dark" labelledby="surgeons-h" rec="DR-04,R-W04">
+    <div class="container">
+      <h2 id="surgeons-h">Два хірурги Біляки: 1993 і сьогодні</h2>
+      <div class="chron" data-chron>
+        <div class="chron__tabs" role="tablist" aria-label="Хірурги">
+          <button type="button" role="tab" id="tab-founder" aria-controls="panel-founder" aria-selected="true">Засновник</button>
+          <button type="button" role="tab" id="tab-son" aria-controls="panel-son" aria-selected="false" tabindex="-1">Головний лікар</button>
+        </div>
+        <div class="chron__panels">
+          <div class="chron__col" role="tabpanel" id="panel-founder" aria-labelledby="tab-founder" data-active>
+            <h3>Степан Томович Біляк</h3>
+            <p class="chron__role">Засновник клініки. Заслужений лікар України, кандидат медичних наук, уролог, хірург.</p>
+            <ol class="years">
+              {founder.map(([y, t], i) => <li class="row" style={`--i:${i}`}><span class="y">{y}</span><span>{t}</span></li>)}
+            </ol>
+            <p class="fact row" style="--i:5"><strong>понад 14 500</strong> операцій, з них 4000 лапароскопічних</p>
+            <p class="fact row" style="--i:6"><strong>55 років</strong> досвіду</p>
+          </div>
+          <div class="chron__col" role="tabpanel" id="panel-son" aria-labelledby="tab-son">
+            <h3>Степан Степанович Біляк</h3>
+            <p class="chron__role">Головний лікар. Кандидат медичних наук, лікар вищої категорії, хірург, уролог, онкохірург, гінеколог.</p>
+            <ol class="years">
+              {son.map(([y, t], i) => <li class="row" style={`--i:${i}`}><span class="y">{y}</span><span>{t}</span></li>)}
+            </ol>
+            <p class="fact row" style="--i:6"><strong>21 рік</strong> стажу; експерт лапароскопічних та ендоскопічних операцій</p>
+          </div>
+        </div>
+      </div>
+      <div class="today">
+        <p class="today__text"><span>Сьогодні</span> оперують разом</p>
+        <a class="btn btn--dark btn--call" href={phone.tel}><span class="btn--call__label">Подзвонити</span><span class="btn--call__num">{phone.display}</span></a>
+      </div>
+      <div class="others">
+        <h3>Інші фахівці</h3>
+        <ul>
+          {others.map(([n, s, d]) => <li><span class="others__n">{n}</span><span>{s}</span><span class="others__d">{d}</span></li>)}
+        </ul>
+        <FutureLink note={FUTURE} class="more">Усі лікарі<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="included" class="included" labelledby="included-h" rec="DR-05,DR-18,R-W05">
+    <div class="container included__grid">
+      <div class="included__intro">
+        <h2 id="included-h">Вам не доведеться бігати по аптеках</h2>
+        <p class="lead">Усе необхідне вже включене у вартість операції.</p>
+      </div>
+      <div class="included__list">
+        <ul class="big-list">
+          {included.map((t) => <li>{t}</li>)}
+        </ul>
+        <ul class="conditions">
+          <li>Одно- і двомісні палати з санвузлом і душем.</li>
+          <li>Поруч з операційною — палата інтенсивної терапії.</li>
+          <li>Харчування екологічно чистими продуктами.</li>
+        </ul>
+        <div class="included__cta">
+          <p>Дізнатися вартість вашої операції — за телефоном.</p>
+          <a class="btn btn--call" href={phone.tel}><span class="btn--call__label">Подзвонити</span><span class="btn--call__num">{phone.display}</span></a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="consult" class="consult field-light" labelledby="consult-h" rec="DR-09,DR-10,DR-15">
+    <div class="container consult__grid">
+      <div>
+        <h2 id="consult-h">Консультація хірурга, уролога, гінеколога</h2>
+        <ul class="consult__list">
+          {consults.map((c) => <li><FutureLink note={FUTURE} class="more">Консультація {c}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></FutureLink></li>)}
+        </ul>
+      </div>
+      <div class="consult__side">
+        <div class="quiet">
+          <h3>Якщо вам сказали, що допомогти вже не можна</h3>
+          <p>Лікарі клініки готові розглянути й такі випадки: пацієнтам, яким прогнозують тяжкі наслідки, клініка надає консультативну допомогу. Умови уточнюйте в адміністратора.</p>
+        </div>
+        <div class="ask" role="group" aria-labelledby="ask-h">
+          <h3 id="ask-h">Питання спеціалісту</h3>
+          <fieldset disabled>
+            <legend class="visually-hidden">Поля стануть активними в повній версії сайту</legend>
+            <label>Ім'я<input type="text" name="name" autocomplete="off" /></label>
+            <label>Телефон<input type="tel" name="phone" autocomplete="off" /></label>
+            <label>Питання<textarea name="q" rows="3"></textarea></label>
+          </fieldset>
+          <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn btn--off">Надіслати питання</FutureLink>
+          <p class="ask__real">А поки що телефонуйте: <a class="link" href={phone.tel}>{phone.display}</a></p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts field-gold on-gold" labelledby="contacts-h" rec="DR-06,DR-13,DR-17,R-W06">
+    <div class="container contacts__grid">
+      <div>
+        <h2 id="contacts-h"><span class="contacts__eyebrow">Як доїхати в Минай</span><span class="contacts__big">з 1992 року — {address.line}</span></h2>
+        <address class="contacts__addr">{address.full}</address>
+        <p>У передмісті Ужгорода, за 2 км від залізничного та автобусного вокзалів, поряд із кордонами Словаччини та Угорщини.</p>
+        <p class="contacts__spirit">На території клініки — храми святого архідиякона Стефана і преподобного Агапіта Печерського: лікувальний процес у клініці поєднує медичну й духовну складову.</p>
+      </div>
+      <div class="contacts__act">
+        <a class="btn btn--light btn--call" href={phone.tel}>
+          <span class="btn--call__label">Подзвонити</span>
+          <span class="btn--call__num">{phone.display}</span>
+        </a>
+        <ul class="contacts__msg">
+          <li><a class="link" href={messengers.viber}>Viber</a></li>
+          <li><a class="link" href={messengers.telegram}>Telegram</a></li>
+          <li><a class="link" href={messengers.whatsapp}>WhatsApp</a></li>
+          <li><a class="link" href={`mailto:${email}`}>{email}</a></li>
+        </ul>
+        <p class="hero__hours">Телефон адміністратора — щодня 8:00–21:00<br />Клініка — пн–пт 8:00–17:00</p>
+        <a class="link" href={address.map} rel="noopener" target="_blank">Прокласти маршрут</a>
+      </div>
+    </div>
+  </Section>
+
+  <Fragment slot="footer"><Footer /><MobileBar /></Fragment>
+  <script>import "../scripts/ui.ts";</script>
+</Base>
+
+<style>
+  /* ---------- shared ---------- */
+  h2 { text-wrap: balance; font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+  h3 { font-weight: 500; line-height: 1.15; }
+  .lead { font-size: var(--fs-lead); line-height: 1.5; }
+  .index :global(.future-link__note), .consult__list :global(.future-link__note) { left: auto; right: 0; }
+
+  /* ---------- hero ---------- */
+  :global(.hero) { padding-block: calc(var(--header-h) + var(--sp-6)) var(--sp-8); }
+  #h1 { font-weight: 300; font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.015em; max-width: 21em; }
+  .hero__grid { display: grid; gap: var(--sp-3) var(--sp-8); }
+  .hero__lead { font-size: var(--fs-lead); max-width: 40rem; }
+  .hero__action { align-self: end; }
+  .bridge { display: grid; grid-template-columns: auto minmax(2.5rem, 1fr) auto; align-items: start; column-gap: var(--sp-3); }
+  .bridge__a, .bridge__b { display: grid; justify-items: start; }
+  .bridge__year { font: 300 var(--fs-years)/.95 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bridge__cap { width: 0; min-width: 100%; margin-top: var(--sp-2); font-size: 1rem; line-height: 1.45; }
+  .bridge__line { align-self: start; height: .25rem; margin-top: calc(var(--fs-years) * .5); background: var(--color-white); transform-origin: left center; }
+  .hero__action { display: grid; gap: var(--sp-2); justify-items: start; align-content: end; }
+  .hero__hours { font-size: var(--fs-small); font-weight: 500; line-height: 1.5; }
+  @media (max-width: 719px) {
+    .bridge { grid-template-columns: 1fr; row-gap: var(--sp-2); }
+    .bridge__line { width: .25rem; height: 2.5rem; margin: 0; transform-origin: center top; }
+    .bridge__cap { width: auto; min-width: 0; max-width: 28rem; }
+    .btn--call { max-width: none; min-height: 3.5rem; }
+  }
+  @media (max-width: 359px) { :root { --fs-years: 3.5rem; } }
+  .bridge { margin-top: var(--sp-4); }
+  @media (max-width: 1023px) { .hero__action { order: 4; margin-top: var(--sp-3); } .bridge { order: 3; } }
+  @media (min-width: 1024px) {
+    .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); }
+    #h1 { grid-column: 1; grid-row: 1; }
+    .hero__action { grid-column: 2; grid-row: 1; }
+    .hero__lead, .bridge { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .bridge__line { animation: bridge-x 800ms var(--ease-out) 300ms both; }
+    @media (max-width: 719px) { :global(.js) .bridge__line { animation: bridge-y 500ms var(--ease-out) 300ms both; } }
+  }
+  @keyframes bridge-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes bridge-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  /* ---------- directions ---------- */
+  .directions__grid { display: grid; gap: var(--sp-6); }
+  .directions__intro { display: grid; gap: var(--sp-3); align-content: start; justify-items: start; }
+  .index__row { display: grid; gap: var(--sp-2); padding-block: var(--sp-4); border-top: 1px solid var(--color-field); }
+  .index__row:last-child { border-bottom: 1px solid var(--color-field); }
+  .index__name { font: 400 var(--fs-h3)/1.1 var(--font-display); transition: color 180ms var(--ease-out); }
+  .index__row:hover .index__name { color: var(--color-accent-hover); }
+  .index__body { display: grid; gap: var(--sp-1); justify-items: start; }
+  .index__marks { font-size: var(--fs-small); font-weight: 500; color: var(--color-text-2); }
+  .also { margin-top: var(--sp-4); color: var(--color-text-2); }
+  .also__label { font-weight: 600; color: var(--color-text); margin-right: .5rem; }
+  .also__links { margin-block: var(--sp-2) var(--sp-4); }
+  @media (min-width: 1024px) {
+    .directions__grid { grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+    .directions__intro { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--sp-3)); align-self: start; }
+    .directions__list { grid-column: 6 / span 7; }
+    .index__row { grid-template-columns: 1fr 1.2fr; column-gap: var(--gap); align-items: start; }
+  }
+
+  /* ---------- methods ---------- */
+  .spreads { margin-top: var(--sp-8); display: grid; }
+  .spread { display: grid; gap: var(--sp-2); padding-block: var(--sp-4); border-top: 1px solid var(--color-rule); }
+  .spread:last-child { border-bottom: 1px solid var(--color-rule); }
+  .spread h3 { font: 400 var(--fs-h3)/1.1 var(--font-display); }
+  .spread p + p { margin-top: var(--sp-1); }
+  .equip { margin-top: var(--sp-4); font-weight: 500; color: var(--color-text-2); max-width: 44rem; }
+  @media (min-width: 1024px) {
+    .spread { grid-template-columns: 5fr 7fr; column-gap: var(--gap); padding-block: var(--sp-6); }
+    .spread > div { max-width: 38rem; }
+  }
+
+  /* ---------- surgeons ---------- */
+  .chron { margin-top: var(--sp-6); }
+  .chron__tabs { display: none; }
+  .chron__panels { display: grid; gap: var(--sp-8); }
+  .chron__col h3 { font: 600 1.625rem/1.15 var(--font-display); }
+  .chron__role { margin-top: var(--sp-1); color: var(--color-on-dark); }
+  .years { margin-top: var(--sp-4); display: grid; }
+  .years li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-2); padding-block: .75rem; border-top: 1px solid var(--color-rule-dark); }
+  .y { font: 300 1.5rem/1.2 var(--font-display); color: var(--color-gold-light); font-variant-numeric: tabular-nums; }
+  .fact { margin-top: var(--sp-3); font-size: var(--fs-lead); }
+  .fact strong { display: block; font: 300 clamp(2.25rem, 1.4rem + 3vw, 3.5rem)/1.05 var(--font-display); color: var(--color-gold-light); }
+  .row { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+  .today { margin-top: var(--sp-12); padding-top: var(--sp-6); border-top: 1px solid var(--color-gold-light); display: grid; gap: var(--sp-4); justify-items: start; }
+  .today__text { font: 300 var(--fs-h2)/1.1 var(--font-display); }
+  .today__text span { color: var(--color-gold-light); }
+  .others { margin-top: var(--sp-12); display: grid; gap: var(--sp-3); justify-items: start; }
+  .others h3 { font: 600 1.25rem/1.3 var(--font-display); }
+  .others ul { width: 100%; }
+  .others li { display: grid; gap: .125rem; padding-block: var(--sp-2); border-top: 1px solid var(--color-rule-dark); }
+  .others__n { font-weight: 600; }
+  .others__d { color: var(--color-on-dark); font-size: 1rem; }
+  @media (max-width: 767px) {
+    :global(.js) .chron__tabs { display: flex; gap: var(--sp-1); margin-bottom: var(--sp-4); }
+    .chron__tabs button { flex: 1; min-height: 3rem; padding: .5rem; white-space: nowrap; border: 0; border-radius: var(--radius); background: transparent; color: var(--color-on-dark); box-shadow: inset 0 0 0 1px var(--color-gold-light); font: 600 1rem/1.2 var(--font-body); cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .chron__tabs button[aria-selected="true"] { background: var(--color-gold-light); color: var(--color-text); }
+    .chron__tabs button[aria-selected="false"]:hover { background: var(--color-tab-hover); }
+    :global(.js) .chron__panels { gap: 0; }
+    :global(.js) .chron__col { grid-area: 1 / 1; }
+    :global(.js) .chron__col:not([data-active]) { visibility: hidden; }
+  }
+  @media (min-width: 768px) {
+    .chron__panels { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .others li { grid-template-columns: 5fr 4fr 6fr; gap: var(--gap); align-items: baseline; }
+  }
+
+  /* ---------- included ---------- */
+  .included__grid { display: grid; gap: var(--sp-6); }
+  .included__intro { display: grid; gap: var(--sp-3); align-content: start; }
+  .big-list li { font: 400 var(--fs-h3)/1.15 var(--font-display); padding-block: var(--sp-3); border-top: 1px solid var(--color-field); }
+  .big-list li:last-child { border-bottom: 1px solid var(--color-field); }
+  .conditions { margin-top: var(--sp-4); display: grid; gap: var(--sp-1); color: var(--color-text-2); }
+  .included__cta { margin-top: var(--sp-6); display: grid; gap: var(--sp-2); justify-items: start; }
+  .included__cta p { font-size: var(--fs-lead); font-weight: 500; }
+  @media (min-width: 1024px) {
+    .included__grid { grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+    .included__intro { grid-column: 1 / span 6; }
+    .included__list { grid-column: 8 / span 5; }
+  }
+
+  /* ---------- consult ---------- */
+  .consult__grid { display: grid; gap: var(--sp-6); }
+  .consult__list { margin-top: var(--sp-4); }
+  .consult__list li { padding-block: var(--sp-2); border-top: 1px solid var(--color-rule); font-size: var(--fs-lead); }
+  .consult__list li:last-child { border-bottom: 1px solid var(--color-rule); }
+  .consult__side { display: grid; gap: var(--sp-6); align-content: start; }
+  .quiet h3 { font: 500 1.625rem/1.2 var(--font-display); margin-bottom: var(--sp-2); }
+  .quiet p { color: var(--color-text-2); }
+  .ask { display: grid; gap: var(--sp-2); justify-items: start; }
+  .ask h3 { font: 500 1.25rem/1.3 var(--font-display); }
+  .ask fieldset { width: 100%; border: 0; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+  .ask label { display: grid; gap: .25rem; font-weight: 500; font-size: 1rem; color: var(--color-text-2); }
+  .ask input, .ask textarea { width: 100%; min-height: 3rem; padding: .5rem .75rem; border: 1px solid var(--color-input-border); border-radius: var(--radius); background: var(--color-white); font: 400 1rem/1.4 var(--font-body); color: var(--color-text-2); }
+  .ask textarea { resize: none; }
+  .btn--off { --btn-bg: var(--color-white); --btn-fg: var(--color-text-2); box-shadow: inset 0 0 0 1px var(--color-input-border); }
+  .btn--off:hover { --btn-bg: var(--color-white); }
+  .btn--off :global(.future-link__note) { left: 0; }
+  .ask__real { color: var(--color-text-2); }
+  @media (min-width: 1024px) {
+    .consult__grid { grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+    .consult__grid > :first-child { grid-column: 1 / span 5; }
+    .consult__side { grid-column: 7 / span 6; }
+  }
+
+  /* ---------- contacts ---------- */
+  .contacts__grid { display: grid; gap: var(--sp-6); }
+  .contacts__grid h2 { display: grid; gap: var(--sp-2); font-weight: 300; }
+  .contacts__eyebrow { font: 500 var(--fs-lead)/1.3 var(--font-body); }
+  .contacts__big { font: 300 var(--fs-h2)/1.08 var(--font-display); letter-spacing: -.015em; }
+  .contacts__addr { font-style: normal; margin-top: var(--sp-4); font-size: var(--fs-lead); font-weight: 500; }
+  .contacts__grid p { margin-top: var(--sp-2); max-width: 36rem; }
+  .contacts__act { display: grid; gap: var(--sp-3); justify-items: start; align-content: start; }
+  .contacts__msg { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .contacts__msg a { display: inline-block; padding-block: .625rem; }
+  .contacts__act .hero__hours { margin: 0; }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+    .contacts__grid > :first-child { grid-column: 1 / span 7; }
+    .contacts__act { grid-column: 9 / span 4; }
+  }
+</style>

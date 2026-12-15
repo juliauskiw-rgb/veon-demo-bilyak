@@ -1,0 +1,17 @@
+---
+import { phone, messengers } from "../data/site";
+---
+<div class="mobile-bar" id="mobile-bar" data-rec="DR-07,R-W07">
+  <a class="btn" href={phone.tel}>Подзвонити</a>
+  <a class="btn btn--outline" href={messengers.viber}>Viber</a>
+</div>
+<style>
+  .mobile-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: none; gap: var(--sp-1); padding: .75rem var(--space); background: var(--color-white); box-shadow: 0 -1px 0 var(--color-field); }
+  .mobile-bar .btn { flex: 1; min-height: 3rem; }
+  .btn--outline { --btn-bg: var(--color-white); --btn-fg: var(--color-accent-hover); box-shadow: inset 0 0 0 2px var(--color-accent); }
+  .btn--outline:hover { --btn-bg: var(--color-field); }
+  @media (max-width: 1023px) {
+    .mobile-bar { display: flex; }
+    :global(body) { padding-bottom: var(--bar-h); }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+// Client logo (src/assets/logo.svg, same path, recoloured via currentColor: white on gold/dark, gold on white).
+// The path is defined once in a <symbol> (`define`) and reused with <use> elsewhere.
+import svg from "../assets/logo.svg?raw";
+interface Props { define?: boolean; class?: string; }
+const { define = false, class: cls } = Astro.props;
+const d = /<path d="([^"]+)"/.exec(svg)?.[1] ?? "";
+---
+<svg class={cls} viewBox="0 0 246 55" width="246" height="55" role="img" aria-label="Клініка Біляка" fill="currentColor">
+  {define ? <symbol id="logo-mark" viewBox="0 0 246 55"><path d={d}></path></symbol> : null}
+  <use href="#logo-mark"></use>
+</svg>

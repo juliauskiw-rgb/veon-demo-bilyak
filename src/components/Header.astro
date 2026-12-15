@@ -1,0 +1,54 @@
+---
+import Logo from "./Logo.astro";
+import { nav, phone } from "../data/site";
+---
+<header class="site-header on-gold" id="header" data-rec="DR-02,DR-06,R-W02">
+  <div class="site-header__bar container">
+    <a class="site-header__logo" href="#top" aria-label="Клініка Біляка: на початок сторінки"><Logo define /></a>
+    <nav class="site-header__nav" aria-label="Основна навігація">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="site-header__tel" href={phone.tel}>{phone.display}</a>
+    <a class="btn site-header__call" href={phone.tel}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Подзвонити</span></a>
+    <details class="site-header__menu">
+      <summary><span class="visually-hidden">Меню</span><span class="burger" aria-hidden="true"></span></summary>
+      <nav aria-label="Меню" class="site-header__panel">
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <a class="link" href={phone.tel}>{phone.display}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { position: absolute; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); color: var(--color-white); --btn-bg: var(--color-white); --btn-fg: var(--color-text); --btn-bg-hover: var(--color-field); }
+  :global(.js) .site-header { position: fixed; }
+  .site-header::before { content: ""; position: absolute; inset: 0; background: var(--color-white); opacity: 0; transition: opacity 250ms var(--ease-out); z-index: -1; }
+  .site-header.is-solid { color: var(--color-text); --btn-bg: var(--color-accent); --btn-fg: var(--color-white); --btn-bg-hover: var(--color-accent-hover); --focus: var(--color-text); --focus-gap: var(--color-white); }
+  .site-header.is-solid::before { opacity: 1; }
+  .site-header.is-solid .site-header__logo { color: var(--color-accent); }
+  .site-header__bar { height: 100%; display: flex; align-items: center; gap: var(--sp-2); }
+  .site-header__logo { display: block; color: var(--color-white); margin-right: auto; transition: color 250ms var(--ease-out); }
+  .site-header__logo :global(svg) { height: 2.75rem; width: auto; }
+  .site-header__nav, .site-header__tel { display: none; }
+  .site-header__nav ul { display: flex; gap: var(--sp-4); }
+  .site-header a:not(.btn) { text-decoration: none; }
+  .site-header__nav a, .site-header__tel { font-weight: 500; font-size: 1rem; white-space: nowrap; }
+  .site-header__nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .site-header__call { min-height: 2.75rem; padding: .5rem 1rem; font-size: 1rem; }
+  .site-header__menu summary { list-style: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+  .site-header__menu summary::-webkit-details-marker { display: none; }
+  .burger, .burger::before, .burger::after { display: block; width: 1.5rem; height: 2px; background: currentColor; content: ""; position: relative; }
+  .burger::before { position: absolute; top: -7px; } .burger::after { position: absolute; top: 7px; }
+  .site-header__panel { position: fixed; top: var(--header-h); left: 0; right: 0; width: auto; max-height: calc(100svh - var(--header-h)); overflow-y: auto; padding: var(--sp-3) var(--space) var(--sp-4); background: var(--color-white); color: var(--color-text); --focus: var(--color-text); --focus-gap: var(--color-white); display: grid; gap: var(--sp-2); box-shadow: 0 1px 0 var(--color-field); }
+  .site-header__panel ul { display: grid; }
+  .site-header__panel li a { display: block; padding: .75rem 0; font: 500 1.25rem/1.3 var(--font-display); white-space: nowrap; border-bottom: 1px solid var(--color-field); }
+  @media (min-width: 1180px) {
+    .site-header__nav, .site-header__tel { display: block; }
+    .site-header__bar { gap: var(--sp-4); }
+    .site-header__nav { margin-left: auto; }
+    .site-header__logo { margin-right: 0; }
+    .site-header__call { min-height: 3rem; padding: .5rem 1.25rem; }
+    .site-header__menu { display: none; }
+  }
+  @media (max-width: 380px) { .site-header__call span { font-size: .9375rem; } .site-header__call svg { display: none; } }
+</style>
